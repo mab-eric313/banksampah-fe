@@ -72,13 +72,24 @@ export function BankSampahPage() {
   );
   const debouncedSearch = useDebouncedValue(search);
 
-  const { records, meta, total, totalPages, isLoading, isFetching, isError, refetch, create, update, remove } =
-    useBankSampah({
-      page,
-      pageSize: PAGE_SIZE,
-      search: debouncedSearch,
-      tipe: tipeFilter === "all" ? undefined : tipeFilter,
-    });
+  const {
+    records,
+    meta,
+    total,
+    totalPages,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    create,
+    update,
+    remove,
+  } = useBankSampah({
+    page,
+    pageSize: PAGE_SIZE,
+    search: debouncedSearch,
+    tipe: tipeFilter === "all" ? undefined : tipeFilter,
+  });
 
   // Falling off the last page after a delete would show an empty table.
   React.useEffect(() => {
@@ -278,7 +289,9 @@ export function BankSampahPage() {
                     </TableCell>
                     <TableCell>
                       <Badge
-                        variant={item.status === "aktif" ? "secondary" : "outline"}
+                        variant={
+                          item.status === "aktif" ? "secondary" : "outline"
+                        }
                       >
                         {item.status === "aktif" ? "Aktif" : "Nonaktif"}
                       </Badge>

@@ -111,3 +111,28 @@ export function usePengepul({
     remove,
   };
 }
+
+// Pengepul is not a bank_sampah, so its price selector needs its own options.
+export function usePengepulOptions() {
+  const query = useQuery({
+    queryKey: ["pengepul", "options"],
+    queryFn: async () => {
+      const response = await apiSafe.get<MasterList<Pengepul>>(
+        `${PENGEPUL}?page=1&limit=100`,
+      );
+      if (response.error) throw new Error(response.error);
+      return (response.data?.data ?? []).map((item) => ({
+        id: item.id,
+        nama: item.nama,
+      }));
+    },
+    staleTime: 60 * 1000,
+  });
+
+  return {
+    options: query.data ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
+  };
+}

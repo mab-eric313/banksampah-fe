@@ -7,9 +7,11 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { useAuth } from "@/hooks/useAuth";
 import { AccountPage } from "@/pages/AccountPage";
 import { BankSampahPage } from "@/pages/BankSampahPage";
+import { HargaSampahPage } from "@/pages/HargaSampahPage";
 import { JenisSampahPage } from "@/pages/JenisSampahPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { PengepulPage } from "@/pages/PengepulPage";
+import { PenimbanganPage } from "@/pages/PenimbanganPage";
 import { PetugasPage } from "@/pages/PetugasPage";
 import { WargaPage } from "@/pages/WargaPage";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
@@ -89,6 +91,8 @@ function AppContent() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/jenis-sampah" replace />} />
           <Route path="jenis-sampah" element={<JenisSampahPage />} />
+          <Route path="harga-sampah" element={<HargaSampahPage />} />
+          <Route path="penimbangan" element={<PenimbanganPage />} />
           <Route path="bank-sampah" element={<BankSampahPage />} />
           <Route path="warga" element={<WargaPage />} />
           <Route path="pengepul" element={<PengepulPage />} />

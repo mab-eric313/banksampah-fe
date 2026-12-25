@@ -194,3 +194,23 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #struk-penimbangan,
+  #struk-penimbangan * {
+    visibility: visible;
+    color: #000 !important;
+    background: transparent !important;
+  }
+  #struk-penimbangan {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm;
+    padding: 3mm;
+    font-size: 10px;
+  }
+}

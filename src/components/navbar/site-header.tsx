@@ -7,6 +7,8 @@ import { NavUser } from "./nav-user-site-header";
 const PAGE_TITLES: Record<string, string> = {
   "/account": "Akun",
   "/jenis-sampah": "Jenis Sampah",
+  "/harga-sampah": "Harga Sampah",
+  "/penimbangan": "Setor Warga → BSU",
   "/bank-sampah": "Bank Sampah",
   "/pengepul": "Pengepul",
   "/warga": "Warga",

@@ -139,6 +139,7 @@ export function useBankSampahOptions() {
 
   return {
     options: query.data ?? [],
+    isLoading: query.isLoading,
     isError: query.isError,
     refetch: query.refetch,
   };

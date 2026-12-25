@@ -79,7 +79,7 @@ export function LoginPage() {
                 <Label htmlFor="login-username">Username</Label>
                 <Input
                   id="login-username"
-                  placeholder="contoh: admin"
+                  placeholder="Masukkan username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   autoComplete="username"

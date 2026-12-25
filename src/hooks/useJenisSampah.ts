@@ -25,9 +25,11 @@ export function useJenisSampah({
 }) {
   const queryClient = useQueryClient();
   const term = search?.trim() ?? "";
+  const invalidate = () =>
+    queryClient.invalidateQueries({ queryKey: ["jenis-sampah"] });
 
   const query = useQuery({
-    queryKey: ["jenis-sampah", page, pageSize, term],
+    queryKey: ["jenis-sampah", "master", page, pageSize, term],
     queryFn: async (): Promise<MasterList<JenisSampah>> => {
       const params = new URLSearchParams({
         page: String(page),
@@ -41,9 +43,6 @@ export function useJenisSampah({
       return response.data ?? EMPTY;
     },
   });
-
-  const invalidate = () =>
-    queryClient.invalidateQueries({ queryKey: ["jenis-sampah"] });
 
   const create = useMutation({
     mutationFn: async (payload: CreateJenisSampahPayload) => {
@@ -113,5 +112,29 @@ export function useJenisSampah({
     create,
     update,
     remove,
+  };
+}
+
+// The price form needs jenis_sampah ids; this uses the same master list.
+export function useJenisSampahOptions() {
+  const query = useQuery({
+    queryKey: ["jenis-sampah", "options"],
+    queryFn: async () => {
+      const response = await apiSafe.get<MasterList<JenisSampah>>(
+        `${JENIS_SAMPAH}?page=1&limit=100`,
+      );
+      if (response.error) throw new Error(response.error);
+      return (response.data?.data ?? []).map(
+        ({ id, nama_sampah, satuan }) => ({ id, nama_sampah, satuan }),
+      );
+    },
+    staleTime: 60 * 1000,
+  });
+
+  return {
+    options: query.data ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
   };
 }

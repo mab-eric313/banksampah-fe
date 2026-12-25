@@ -45,7 +45,8 @@ export function useWarga({
     },
   });
 
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: ["warga"] });
+  const invalidate = () =>
+    queryClient.invalidateQueries({ queryKey: ["warga"] });
 
   const create = useMutation({
     mutationFn: async (payload: WargaPayload) => {

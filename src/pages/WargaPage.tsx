@@ -57,13 +57,23 @@ export function WargaPage() {
   const [formError, setFormError] = React.useState("");
   const debouncedSearch = useDebouncedValue(search);
 
-  const { records, meta, total, totalPages, isLoading, isFetching, isError, refetch, create, update } =
-    useWarga({
-      page,
-      pageSize: PAGE_SIZE,
-      search: debouncedSearch,
-      idBankSampah: unitFilter === "all" ? undefined : unitFilter,
-    });
+  const {
+    records,
+    meta,
+    total,
+    totalPages,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    create,
+    update,
+  } = useWarga({
+    page,
+    pageSize: PAGE_SIZE,
+    search: debouncedSearch,
+    idBankSampah: unitFilter === "all" ? undefined : unitFilter,
+  });
   const { options, isError: optionsError } = useBankSampahOptions();
 
   // Falling off the last page after a delete would show an empty table.
@@ -273,7 +283,9 @@ export function WargaPage() {
                     </TableCell>
                     <TableCell>
                       <Badge
-                        variant={item.status === "aktif" ? "secondary" : "outline"}
+                        variant={
+                          item.status === "aktif" ? "secondary" : "outline"
+                        }
                       >
                         {item.status === "aktif" ? "Aktif" : "Nonaktif"}
                       </Badge>
@@ -347,9 +359,7 @@ export function WargaPage() {
               </Label>
               <Select
                 value={form.idBankSampah}
-                onValueChange={(v) =>
-                  setForm({ ...form, idBankSampah: v })
-                }
+                onValueChange={(v) => setForm({ ...form, idBankSampah: v })}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Pilih bank sampah unit" />

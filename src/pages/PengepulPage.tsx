@@ -54,8 +54,19 @@ export function PengepulPage() {
   const [deleteTarget, setDeleteTarget] = React.useState<Pengepul | null>(null);
   const debouncedSearch = useDebouncedValue(search);
 
-  const { records, meta, total, totalPages, isLoading, isFetching, isError, refetch, create, update, remove } =
-    usePengepul({ page, pageSize: PAGE_SIZE, search: debouncedSearch });
+  const {
+    records,
+    meta,
+    total,
+    totalPages,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+    create,
+    update,
+    remove,
+  } = usePengepul({ page, pageSize: PAGE_SIZE, search: debouncedSearch });
 
   // Falling off the last page after a delete would show an empty table.
   React.useEffect(() => {
@@ -228,7 +239,9 @@ export function PengepulPage() {
                     </TableCell>
                     <TableCell>
                       <Badge
-                        variant={item.status === "aktif" ? "secondary" : "outline"}
+                        variant={
+                          item.status === "aktif" ? "secondary" : "outline"
+                        }
                       >
                         {item.status === "aktif" ? "Aktif" : "Nonaktif"}
                       </Badge>

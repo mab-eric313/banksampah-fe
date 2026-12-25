@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { NavMain } from "@/components/navbar/nav-main";
+import { NavMain, type NavItem } from "@/components/navbar/nav-main";
 import { NavUser } from "@/components/navbar/nav-user";
 import {
   Sidebar,
@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/sidebar";
 import {
   IconRecycle,
+  IconScale,
+  IconCoins,
   IconBuildingWarehouse,
   IconTruckDelivery,
   IconUsers,
@@ -20,41 +22,39 @@ import {
 } from "@tabler/icons-react";
 import { useAuth } from "@/hooks/useAuth";
 
-const data = {
-  navMain: [
-    {
-      title: "Jenis Sampah",
-      url: "/jenis-sampah",
-      icon: IconRecycle,
-    },
-    {
-      title: "Bank Sampah",
-      url: "/bank-sampah",
-      icon: IconBuildingWarehouse,
-    },
-    {
-      title: "Warga",
-      url: "/warga",
-      icon: IconUsers,
-    },
-    {
-      title: "Pengepul",
-      url: "/pengepul",
-      icon: IconTruckDelivery,
-    },
-    {
-      title: "Petugas",
-      url: "/petugas",
-      icon: IconUserPlus,
-      adminOnly: true,
-    },
-  ],
-};
+const groups: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Data Master",
+    items: [
+      { title: "Jenis Sampah", url: "/jenis-sampah", icon: IconRecycle },
+      { title: "Harga Sampah", url: "/harga-sampah", icon: IconCoins },
+      {
+        title: "Bank Sampah",
+        url: "/bank-sampah",
+        icon: IconBuildingWarehouse,
+      },
+      { title: "Warga", url: "/warga", icon: IconUsers },
+      { title: "Pengepul", url: "/pengepul", icon: IconTruckDelivery },
+      { title: "Petugas", url: "/petugas", icon: IconUserPlus, adminOnly: true },
+    ],
+  },
+  {
+    label: "Transaksi Sampah",
+    items: [
+      { title: "Setor Warga → BSU", url: "/penimbangan", icon: IconScale },
+    ],
+  },
+];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
-  const navItems = data.navMain.filter((item) => !item.adminOnly || isAdmin);
+  const navGroups = groups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => !item.adminOnly || isAdmin),
+    }))
+    .filter((group) => group.items.length > 0);
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -77,7 +77,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={navItems} />
+        <NavMain groups={navGroups} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser />
