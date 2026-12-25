@@ -30,10 +30,7 @@ function RequireAuth() {
 function RequireAdmin() {
   const { user } = useAuth();
 
-  if (user?.role !== "admin") {
-    return <Navigate to="/" replace />;
-  }
-  if (user.isSuperUser === false) {
+  if (user?.role !== "admin" || user.isSuperUser === false) {
     return <Navigate to="/" replace />;
   }
 
